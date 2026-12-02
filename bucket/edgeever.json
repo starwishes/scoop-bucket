@@ -1,5 +1,5 @@
 {
-    "version": "2.37.0",
+    "version": "2.38.0",
     "description": "EdgeEver（边记）—— AI 原生的笔记知识与剪藏应用，印象笔记 / Obsidian 的开源替代品：富文本与 Markdown 双视图、全渠道结构化剪藏、多端秒级同步、MCP/ACP Agent 互联，服务端可自托管在 Cloudflare 或 Docker。",
     "homepage": "https://github.com/tianma-if/edgeever",
     "license": "AGPL-3.0-only",
@@ -11,8 +11,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/tianma-if/edgeever/releases/download/v2.37.0/EdgeEver-2.37.0-windows-x64.exe#/dl.7z",
-            "hash": "4e5ae77ce6e93a55fdb195cf523ed2369782e3ea217aaec70ed7ffc82808bf41"
+            "url": "https://github.com/tianma-if/edgeever/releases/download/v2.38.0/EdgeEver-2.38.0-windows-x64.exe#/dl.7z",
+            "hash": "9b829ba74254bb305540953aae28bd0328eb11150b243482b4c30f6dcbc242e1"
         }
     },
     "pre_install": [
