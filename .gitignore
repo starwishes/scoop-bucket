@@ -5,3 +5,4 @@
 *.iml
 .vscode
 .claude/settings.local.json
+.dsh-project-memory/

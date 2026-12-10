@@ -15,6 +15,11 @@
         }
     },
     "extract_dir": "WinShun",
+    "bin": [
+        "WinShunSearch.exe",
+        "WinShunMcp.exe",
+        "WinShunExtract.exe"
+    ],
     "shortcuts": [
         [
             "WinShun.exe",

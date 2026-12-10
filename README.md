@@ -19,48 +19,48 @@ scoop install starwishes/<app>
 
 | 应用 | 本仓库版本 | 上游来源 |
 | --- | --- | --- |
-| `7zip` | 26.05 | main |
-| `abdownloadmanager` | 1.11.2 | extras |
-| `adb` | 37.0.1 | main |
+| `7zip` | 26.06 | main |
+| `abdownloadmanager` | 1.11.4 | extras |
+| `adb` | 37.0.3 | main |
 | `bitcomet` | 2.23 | BitComet 官网 *(自建)* |
-| `codeg` | 0.41.3 | spacering-net/codeg *(自建)* |
-| `edgeever` | 2.30.0 | tianma-if/edgeever *(自建)* |
-| `ffmpeg` | 9.0.2 | main |
-| `filelight` | 26.08-2226 | extras |
-| `gh` | 2.103.3 | main |
-| `git` | 2.56.0.4 | main |
-| `github` | 3.6.10 | extras |
-| `innounp` | 2.71.3 | — |
-| `Joplin` | 3.7.22 | extras |
-| `keepassxc` | 2.7.12 | extras |
-| `librewolf` | 159.0-1 | extras |
-| `lxmusic` | 2.12.6 | dorado |
+| `codeg` | 0.53.0 | spacering-net/codeg *(自建)* |
+| `edgeever` | 2.47.0 | tianma-if/edgeever *(自建)* |
+| `ffmpeg` | 9.1 | main |
+| `filelight` | 26.12-2300 | extras |
+| `gh` | 2.106.1 | main |
+| `git` | 2.56.1.2 | main |
+| `github` | 3.7.2 | extras |
+| `innounp` | 2.72.0 | main |
+| `Joplin` | 3.7.24 | extras |
+| `keepassxc` | 2.8.0 | extras |
+| `librewolf` | 162.0-1 | extras |
+| `lxmusic` | 2.12.7 | dorado |
 | `Meslo-NF` | 3.5.1 | nerd-fonts |
 | `misterdownloadmanager` | 0.5.2 | anefzaoui/misterdownloadmanager *(自建)* |
-| `nodejs-lts` | 26.13.0 | main |
-| `obsidian` | 1.14.5 | extras |
-| `oh-my-posh` | 31.9.1 | main |
-| `PixPin` | 3.6.6.0 | abgox/abgo_bucket *(已重写)* |
-| `potplayer` | 261021 | extras |
+| `nodejs-lts` | 26.15.0 | main |
+| `obsidian` | 1.15.1 | extras |
+| `oh-my-posh` | 33.4.2 | main |
+| `PixPin` | 3.6.7.0 | abgox/abgo_bucket *(已重写)* |
+| `potplayer` | 261021-1.7.23159.0 | extras |
 | `python311` | 3.11.9 | versions |
-| `qbittorrent-enhanced` | 5.2.4.10 | extras |
+| `qbittorrent-enhanced` | 5.3.1.10 | extras |
 | `qview-nightly` | 41787387905 | versions *(自建覆盖)* |
-| `Rclone` | 1.75.2 | main |
-| `reviva` | 1.4.2 | mingchen666/Reviva *(自建)* |
-| `scoop-search` | 2.1.0 | — |
-| `streamdeck` | 7.6.0.23012 | extras |
-| `sudo` | 0.2020.01.26 | — |
-| `telegram` | 7.3.3 | extras |
-| `thunderbird` | 159.0 | — |
-| `TightVNC` | 2.8.90 | extras |
+| `Rclone` | 1.76.0 | main |
+| `reviva` | 1.5.2 | mingchen666/Reviva *(自建)* |
+| `scoop-search` | 2.1.0 | main |
+| `streamdeck` | 8.0.0.24582 | extras |
+| `sudo` | 0.2020.01.26 | main |
+| `telegram` | 7.5.2 | extras |
+| `thunderbird` | 162.0 | extras |
+| `TightVNC` | 2.8.91 | extras |
 | `twinkle-tray` | 1.17.2 | extras |
-| `ungoogled-chromium` | 156.0.8078.73-1.1 | extras |
-| `vscode` | 1.144.0 | extras |
+| `ungoogled-chromium` | 158.0.8127.107-1.1 | extras |
+| `vscode` | 1.150.0 | extras |
 | `wandao` | 1.5.3 | tllovesxs/wandao *(自建)* |
 | `wenlanai` | 2.8.0 | ddys9621/WenlanAI *(自建)* |
-| `windows-terminal` | 1.25.2733.0 | extras |
-| `winshun` | 0.17.0 | LingCore/WinShun *(自建)* |
-| `yasb` | 2.0.7 | extras |
+| `windows-terminal` | 1.25.3131.0 | extras |
+| `winshun` | 0.79.0 | LingCore/WinShun *(自建)* |
+| `yasb` | 2.0.9 | extras |
 
 ## 上游来源
 
@@ -79,6 +79,7 @@ scoop install starwishes/<app>
 | mingchen666/Reviva | <https://github.com/mingchen666/Reviva> |
 | BitComet | <https://www.bitcomet.com/> |
 | tllovesxs/wandao | <https://github.com/tllovesxs/wandao> |
+| ddys9621/WenlanAI | <https://github.com/ddys9621/WenlanAI> |
 | anefzaoui/misterdownloadmanager | <https://github.com/anefzaoui/misterdownloadmanager> |
 
 ## 相对上游做的改动
@@ -98,7 +99,7 @@ scoop install starwishes/<app>
 
 上游没有现成的 Scoop manifest，以下为**自建**，不要被上游内容覆盖：
 
-- `winshun` 取官方 portable zip。`post_install` 会把 %APPDATA%\WinShun 与 %LOCALAPPDATA%\WinShun 改成指向 `persist\winshun` 的**目录联接（junction）**，把数据钉在 D 盘（不在 C 盘；重装系统后重新 `scoop install` 即可接回）。若这两个路径已存在**真实目录**，脚本不动它、只给提示。`pre_uninstall` 在卸载时移除这两个联接、保留数据。
+- `winshun` 取官方 portable zip，并将 `WinShunSearch.exe`、`WinShunMcp.exe`、`WinShunExtract.exe` 暴露到 PATH（`bin`）。`post_install` 会把 %APPDATA%\WinShun 与 %LOCALAPPDATA%\WinShun 改成指向 `persist\winshun` 的**目录联接（junction）**，把数据钉在 D 盘（不在 C 盘；重装系统后重新 `scoop install` 即可接回）。若这两个路径已存在**真实目录**，脚本不动它、只给提示。`pre_uninstall` 在卸载时移除这两个联接、保留数据。
 - `codeg` 是 Tauri NSIS 安装器，用 `#/dl.7z` 解包后在 `pre_install` 里清掉 `$PLUGINSDIR` 与 `uninstall.exe`。
 - `reviva` 是 electron-builder NSIS 安装器，需两步解包：先解外层，再在 `pre_install` 里解嵌套的 `$PLUGINSDIR\app-64.7z`。
 - `bitcomet` 取官方免安装 ZIP；用 `persist` 保存 `BitComet.xml`、`Downloads.xml`、`torrents`、`share`、`archive`，
@@ -109,6 +110,7 @@ scoop install starwishes/<app>
 - `edgeever` 也是 electron-builder NSIS 安装器，与 `reviva` 同样两步解包（`#/dl.7z` → `pre_install` 解
   `$PLUGINSDIR\app-64.7z`，再清掉 `$PLUGINSDIR` / `$R0`）。数据在 %APPDATA%\@edgeever\desktop，**不需要 `persist`**。
   它自带 electron-updater，应用内更新会另装一份独立程序，用 Scoop 时请走 `scoop update edgeever`。
+- `wenlanai` 是 Inno Setup 打包的 PyInstaller 目录版，用 `innosetup: true` 解包，不运行安装器。运行时数据都在安装目录内，通过 `persist` 持久化 `data`、`config.ini`、`embedding`、`logs` ，并在 `pre_install` 里从 `_internal/config.ini.template` 初始化默认 `config.ini`。
 - `qview-nightly` 覆盖 `versions` 上游版：2026-11-05 起 nightly zip 把文件放进了一层
   `qView-nightly-Windows_<arch>-<date>.<attempt>\` 子目录，上游 `pre_install` 仍在根目录找
   `qView-nightly-*.exe`，于是 `Can't shim 'qView.exe': File doesn't exist.`。本仓库版本在
@@ -128,7 +130,7 @@ scoop install starwishes/<app>
   实测用该 ID 作 argv[1] 调 `misterdownloadmanager-nmhost.exe` 时不再输出 `refusing caller ...: not the Mister Download Manager extension`，
   换任意假 ID 则被拒——说明 origin 校验按扩展 key 走，与商店版 ID 一致。
 这几条的 `autoupdate` 都不写 `hash`：`winshun` 从随附的 `SHA256SUMS.txt` 取；
-`codeg` / `reviva` / `wandao` / `edgeever` / `misterdownloadmanager` 由 Scoop 自动读 GitHub release asset 的 `digest`；
+`codeg` / `reviva` / `wandao` / `wenlanai` / `edgeever` / `misterdownloadmanager` 由 Scoop 自动读 GitHub release asset 的 `digest`；
 `bitcomet` 取不到哈希源时，Scoop 会直接下载该文件自行计算 SHA256。
 
 `scripts/` 下的 `.reg` 文件用于注册右键菜单与文件关联，保持与上游一致。
