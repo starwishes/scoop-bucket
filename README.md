@@ -34,6 +34,7 @@ scoop install starwishes/<app>
 | `Joplin` | 3.7.24 | extras |
 | `keepassxc` | 2.8.0 | extras |
 | `librewolf` | 162.0-1 | extras |
+| `lindo` | 1.1.61 | lucaslus/LinDo *(自建)* |
 | `lxmusic` | 2.12.7 | dorado |
 | `Meslo-NF` | 3.5.1 | nerd-fonts |
 | `misterdownloadmanager` | 0.5.2 | anefzaoui/misterdownloadmanager *(自建)* |
@@ -79,6 +80,7 @@ scoop install starwishes/<app>
 | mingchen666/Reviva | <https://github.com/mingchen666/Reviva> |
 | BitComet | <https://www.bitcomet.com/> |
 | tllovesxs/wandao | <https://github.com/tllovesxs/wandao> |
+| lucaslus/LinDo | <https://github.com/lucaslus/LinDo> |
 | ddys9621/WenlanAI | <https://github.com/ddys9621/WenlanAI> |
 | anefzaoui/misterdownloadmanager | <https://github.com/anefzaoui/misterdownloadmanager> |
 
@@ -110,6 +112,9 @@ scoop install starwishes/<app>
 - `edgeever` 也是 electron-builder NSIS 安装器，与 `reviva` 同样两步解包（`#/dl.7z` → `pre_install` 解
   `$PLUGINSDIR\app-64.7z`，再清掉 `$PLUGINSDIR` / `$R0`）。数据在 %APPDATA%\@edgeever\desktop，**不需要 `persist`**。
   它自带 electron-updater，应用内更新会另装一份独立程序，用 Scoop 时请走 `scoop update edgeever`。
+- `lindo` 是 LINUX DO 的第三方桌面客户端，官方发布 Tauri NSIS 安装器（内含单个自包含的 `lindo-desktop.exe`），
+  用 `#/dl.7z` 解包后在 `pre_install` 里清掉 `$PLUGINSDIR` 与 `uninstall.exe`，按 `x64` / `arm64` 双架构取包。
+  用户数据在 %APPDATA%（随应用自身管理），**不需要 `persist`**；它自带应用内更新，用 Scoop 管理时请走 `scoop update lindo`。
 - `wenlanai` 是 Inno Setup 打包的 PyInstaller 目录版，用 `innosetup: true` 解包，不运行安装器。运行时数据都在安装目录内，通过 `persist` 持久化 `data`、`config.ini`、`embedding`、`logs` ，并在 `pre_install` 里从 `_internal/config.ini.template` 初始化默认 `config.ini`。
 - `qview-nightly` 覆盖 `versions` 上游版：2026-11-05 起 nightly zip 把文件放进了一层
   `qView-nightly-Windows_<arch>-<date>.<attempt>\` 子目录，上游 `pre_install` 仍在根目录找
@@ -130,7 +135,7 @@ scoop install starwishes/<app>
   实测用该 ID 作 argv[1] 调 `misterdownloadmanager-nmhost.exe` 时不再输出 `refusing caller ...: not the Mister Download Manager extension`，
   换任意假 ID 则被拒——说明 origin 校验按扩展 key 走，与商店版 ID 一致。
 这几条的 `autoupdate` 都不写 `hash`：`winshun` 从随附的 `SHA256SUMS.txt` 取；
-`codeg` / `reviva` / `wandao` / `wenlanai` / `edgeever` / `misterdownloadmanager` 由 Scoop 自动读 GitHub release asset 的 `digest`；
+`codeg` / `reviva` / `wandao` / `wenlanai` / `lindo` / `edgeever` / `misterdownloadmanager` 由 Scoop 自动读 GitHub release asset 的 `digest`；
 `bitcomet` 取不到哈希源时，Scoop 会直接下载该文件自行计算 SHA256。
 
 `scripts/` 下的 `.reg` 文件用于注册右键菜单与文件关联，保持与上游一致。
