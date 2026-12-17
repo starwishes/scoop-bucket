@@ -1,16 +1,16 @@
 {
-    "version": "1.1.66",
+    "version": "1.1.67",
     "description": "LINUX DO 第三方客户端（Kotlin Multiplatform / Compose Multiplatform，Windows 桌面版）。",
     "homepage": "https://github.com/lucaslus/LinDo",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/lucaslus/LinDo/releases/download/v1.1.66/Lindo-1.1.66-windows-x64-setup.exe#/dl.7z",
-            "hash": "aa3c9a5246e293430b0399f00af1b9c7e1d292c87e808625b2c3ae54fd50a688"
+            "url": "https://github.com/lucaslus/LinDo/releases/download/v1.1.67/Lindo-1.1.67-windows-x64-setup.exe#/dl.7z",
+            "hash": "6d24f85b4e2698372fc91a3d20efbc119da781116f271eaa96726babf2761b22"
         },
         "arm64": {
-            "url": "https://github.com/lucaslus/LinDo/releases/download/v1.1.66/Lindo-1.1.66-windows-arm64-setup.exe#/dl.7z",
-            "hash": "3ff53eaf2b733b2f352a4f7937daf04078e138ccba7abb6e277f11878f40c7b5"
+            "url": "https://github.com/lucaslus/LinDo/releases/download/v1.1.67/Lindo-1.1.67-windows-arm64-setup.exe#/dl.7z",
+            "hash": "8921ad18b86a5e651fb5922cc47da97f459f37538c48217f95abcc90b1089d8d"
         }
     },
     "pre_install": "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\uninstall.exe\" -Recurse -Force -ErrorAction SilentlyContinue",
