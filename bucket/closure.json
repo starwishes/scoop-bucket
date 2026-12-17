@@ -1,0 +1,33 @@
+{
+    "version": "0.5.1",
+    "description": "Closure（闭合）—— 开源、本地优先的全栈 AI 长篇小说写作 IDE（Electron 桌面端，OrisonSpace 分支）。",
+    "homepage": "https://github.com/AoharuCat/Closure",
+    "license": "AGPL-3.0-or-later",
+    "notes": [
+        "官方提供免安装 portable zip，本 manifest 直接解包使用，不运行安装器。",
+        "用户数据保存在 %APPDATA%\\Closure（由应用自身管理），升级或卸载不会丢失，因此不需要 persist。",
+        "应用自带自动更新：用 Scoop 管理时请跳过应用内更新，统一使用 `scoop update closure`。"
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/AoharuCat/Closure/releases/download/v0.5.1/Closure-portable-v0.5.1-win-x64.zip",
+            "hash": "5590c294094f27c44cec8a748e6733d3cbbae4ede4dae6ebe31c4ad82ee3eb2c"
+        }
+    },
+    "shortcuts": [
+        [
+            "Closure.exe",
+            "Closure"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/AoharuCat/Closure"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/AoharuCat/Closure/releases/download/v$version/Closure-portable-v$version-win-x64.zip"
+            }
+        }
+    }
+}

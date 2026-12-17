@@ -23,6 +23,7 @@ scoop install starwishes/<app>
 | `abdownloadmanager` | 1.11.4 | extras |
 | `adb` | 37.0.3 | main |
 | `bitcomet` | 2.23 | BitComet 官网 *(自建)* |
+| `closure` | 0.5.1 | AoharuCat/Closure *(自建)* |
 | `codeg` | 0.53.0 | spacering-net/codeg *(自建)* |
 | `edgeever` | 2.47.0 | tianma-if/edgeever *(自建)* |
 | `ffmpeg` | 9.1 | main |
@@ -75,6 +76,7 @@ scoop install starwishes/<app>
 | scoopet | <https://github.com/ivaquero/scoopet> |
 | abgo_bucket | <https://github.com/abgox/abgo_bucket> |
 | LingCore/WinShun | <https://github.com/LingCore/WinShun> |
+| AoharuCat/Closure | <https://github.com/AoharuCat/Closure> |
 | spacering-net/codeg | <https://github.com/spacering-net/codeg> |
 | tianma-if/edgeever | <https://github.com/tianma-if/edgeever> |
 | mingchen666/Reviva | <https://github.com/mingchen666/Reviva> |
@@ -103,6 +105,7 @@ scoop install starwishes/<app>
 
 - `winshun` 取官方 portable zip，并将 `WinShunSearch.exe`、`WinShunMcp.exe`、`WinShunExtract.exe` 暴露到 PATH（`bin`）。`post_install` 会把 %APPDATA%\WinShun 与 %LOCALAPPDATA%\WinShun 改成指向 `persist\winshun` 的**目录联接（junction）**，把数据钉在 D 盘（不在 C 盘；重装系统后重新 `scoop install` 即可接回）。若这两个路径已存在**真实目录**，脚本不动它、只给提示。`pre_uninstall` 在卸载时移除这两个联接、保留数据。
 - `codeg` 是 Tauri NSIS 安装器，用 `#/dl.7z` 解包后在 `pre_install` 里清掉 `$PLUGINSDIR` 与 `uninstall.exe`。
+- `closure`（Closure，开源本地优先 AI 长篇小说写作 IDE）取官方免安装 `Closure-portable-v<ver>-win-x64.zip` 直接解包使用（根目录即 `Closure.exe`，无需 `extract_dir`，不运行安装器）。用户数据在 %APPDATA%\Closure 由应用自身管理，**不需要 `persist`**；它自带 electron-updater 在线更新，用 Scoop 管理时请走 `scoop update closure`。
 - `reviva` 是 electron-builder NSIS 安装器，需两步解包：先解外层，再在 `pre_install` 里解嵌套的 `$PLUGINSDIR\app-64.7z`。
 - `bitcomet` 取官方免安装 ZIP；用 `persist` 保存 `BitComet.xml`、`Downloads.xml`、`torrents`、`share`、`archive`，
   并在 `pre_install` 里预建那两个 xml（Scoop 对**不存在**的持久化文件会建成目录，必须先建文件）。
@@ -135,7 +138,7 @@ scoop install starwishes/<app>
   实测用该 ID 作 argv[1] 调 `misterdownloadmanager-nmhost.exe` 时不再输出 `refusing caller ...: not the Mister Download Manager extension`，
   换任意假 ID 则被拒——说明 origin 校验按扩展 key 走，与商店版 ID 一致。
 这几条的 `autoupdate` 都不写 `hash`：`winshun` 从随附的 `SHA256SUMS.txt` 取；
-`codeg` / `reviva` / `wandao` / `wenlanai` / `lindo` / `edgeever` / `misterdownloadmanager` 由 Scoop 自动读 GitHub release asset 的 `digest`；
+`closure` / `codeg` / `reviva` / `wandao` / `wenlanai` / `lindo` / `edgeever` / `misterdownloadmanager` 由 Scoop 自动读 GitHub release asset 的 `digest`；
 `bitcomet` 取不到哈希源时，Scoop 会直接下载该文件自行计算 SHA256。
 
 `scripts/` 下的 `.reg` 文件用于注册右键菜单与文件关联，保持与上游一致。
