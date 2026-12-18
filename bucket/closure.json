@@ -1,5 +1,5 @@
 {
-    "version": "0.5.1",
+    "version": "0.5.2",
     "description": "Closure（闭合）—— 开源、本地优先的全栈 AI 长篇小说写作 IDE（Electron 桌面端，OrisonSpace 分支）。",
     "homepage": "https://github.com/AoharuCat/Closure",
     "license": "AGPL-3.0-or-later",
@@ -10,8 +10,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/AoharuCat/Closure/releases/download/v0.5.1/Closure-portable-v0.5.1-win-x64.zip",
-            "hash": "5590c294094f27c44cec8a748e6733d3cbbae4ede4dae6ebe31c4ad82ee3eb2c"
+            "url": "https://github.com/AoharuCat/Closure/releases/download/v0.5.2/Closure-portable-v0.5.2-win-x64.zip",
+            "hash": "c5fc579f1e2b52f70db2277400a749d31e25965597396b46834827773aeca858"
         }
     },
     "shortcuts": [
