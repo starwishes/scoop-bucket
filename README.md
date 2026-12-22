@@ -44,6 +44,7 @@ scoop install starwishes/<app>
 | `oh-my-posh` | 33.4.2 | main |
 | `PixPin` | 3.6.7.0 | abgox/abgo_bucket *(已重写)* |
 | `potplayer` | 261021-1.7.23159.0 | extras |
+| `prism` | 0.2.15 | DmLeaves/Prism-release *(自建)* |
 | `python311` | 3.11.9 | versions |
 | `qbittorrent-enhanced` | 5.3.1.10 | extras |
 | `qview-nightly` | 41787387905 | versions *(自建覆盖)* |
@@ -85,6 +86,7 @@ scoop install starwishes/<app>
 | lucaslus/LinDo | <https://github.com/lucaslus/LinDo> |
 | ddys9621/WenlanAI | <https://github.com/ddys9621/WenlanAI> |
 | anefzaoui/misterdownloadmanager | <https://github.com/anefzaoui/misterdownloadmanager> |
+| DmLeaves/Prism-release | <https://github.com/DmLeaves/Prism-release> |
 
 ## 相对上游做的改动
 
@@ -137,8 +139,9 @@ scoop install starwishes/<app>
   `Google\Chrome`、`Microsoft\Edge`、`Chromium`、`BraveSoftware\Brave-Browser`、`Vivaldi` 各自的 `NativeMessagingHosts` 键。
   实测用该 ID 作 argv[1] 调 `misterdownloadmanager-nmhost.exe` 时不再输出 `refusing caller ...: not the Mister Download Manager extension`，
   换任意假 ID 则被拒——说明 origin 校验按扩展 key 走，与商店版 ID 一致。
+- `prism` 取官方免安装完整便携包 `Prism-Community-v<ver>-win-x64.zip`（约 730 MB，Chromium 内置内核 + .NET 桌面壳），包内有一层同名根目录，用 `extract_dir` 定位。数据在安装目录 `data`（环境档案、回滚点、api-credentials.json），用 `persist` 把 data 持久化到 `persist\prism\data`。`shortcuts` 指向根目录的 `启动Prism.cmd` 与 `停止Prism.cmd`（中文入口，经 cmd 调 PrismApp.exe）。应用自带在线热更新（SHA-256 + Ed25519 验签后原地替换），用 Scoop 管理时请走 `scoop update prism`。
 这几条的 `autoupdate` 都不写 `hash`：`winshun` 从随附的 `SHA256SUMS.txt` 取；
-`closure` / `codeg` / `reviva` / `wandao` / `wenlanai` / `lindo` / `edgeever` / `misterdownloadmanager` 由 Scoop 自动读 GitHub release asset 的 `digest`；
+`closure` / `codeg` / `reviva` / `wandao` / `wenlanai` / `lindo` / `edgeever` / `misterdownloadmanager` / `prism` 由 Scoop 自动读 GitHub release asset 的 `digest`；
 `bitcomet` 取不到哈希源时，Scoop 会直接下载该文件自行计算 SHA256。
 
 `scripts/` 下的 `.reg` 文件用于注册右键菜单与文件关联，保持与上游一致。
