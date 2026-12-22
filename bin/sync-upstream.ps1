@@ -2,7 +2,7 @@
 <#
 .SYNOPSIS
     将 starwishes bucket 中追踪上游仓库的 manifest 定义（checkver / autoupdate / bin / scripts 路径）与本地上游 bucket 同步。
-    自建或已重写的 manifest（winshun、codeg、edgeever、reviva、wandao、wenlanai、bitcomet、lindo、closure、misterdownloadmanager、qview-nightly、PixPin、prism）不会被覆盖。
+    自建或已重写的 manifest（winshun、codeg、edgeever、reviva、wandao、wenlanai、bitcomet、lindo、closure、misterdownloadmanager、qview-nightly、PixPin）不会被覆盖。
 #>
 param(
     [string]$ScoopBucketsDir = (Split-Path $PSScriptRoot -Parent | Split-Path -Parent)
@@ -14,7 +14,7 @@ $bucketDir = Join-Path $repoRoot 'bucket'
 
 $customApps = @(
     'bitcomet', 'closure', 'codeg', 'edgeever', 'lindo', 'misterdownloadmanager',
-    'PixPin', 'prism', 'qview-nightly', 'reviva', 'wandao', 'wenlanai', 'winshun'
+    'PixPin', 'qview-nightly', 'reviva', 'wandao', 'wenlanai', 'winshun'
 )
 
 $upstreamBuckets = @('main', 'extras', 'versions', 'nerd-fonts', 'dorado')
