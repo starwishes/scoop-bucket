@@ -1,0 +1,33 @@
+{
+    "version": "4.0.3",
+    "description": "CineFlow（影视流）—— 桌面端影视应用：自然语言搜索、灵动岛模式、4K 高画质与多片源管理。",
+    "homepage": "https://github.com/incldue/CineFlow",
+    "license": "MIT",
+    "notes": [
+        "官方提供免安装便携 zip，根目录即 CineFlow.exe，本 manifest 直接解包使用，不运行安装器。",
+        "用户数据保存在 %APPDATA%\\cineflow（由应用自身管理），升级或卸载不会丢失，因此不需要 persist。",
+        "应用自带自动更新：它下载 -Setup.exe 并以 /S 静默覆盖安装到标准位置；用 Scoop 管理时请避开应用内更新，统一使用 `scoop update cineflow`。"
+    ],
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/incldue/CineFlow/releases/download/V4.0.3/CineFlow-4.0.3-win.zip",
+            "hash": "c6283491a43fe13c1bff401cd21a57f59b8fafd93210390f2c21c910fcb7ef5e"
+        }
+    },
+    "shortcuts": [
+        [
+            "CineFlow.exe",
+            "CineFlow"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/incldue/CineFlow"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/incldue/CineFlow/releases/download/V$version/CineFlow-$version-win.zip"
+            }
+        }
+    }
+}
