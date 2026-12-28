@@ -39,6 +39,7 @@ scoop install starwishes/<app>
 | `librewolf` | 162.0-1 | extras |
 | `lindo` | 1.1.61 | lucaslus/LinDo *(自建)* |
 | `lxmusic` | 2.12.7 | dorado |
+| `mailx` | 0.9.14 | GuqierMcl/MailX *(自建)* |
 | `Meslo-NF` | 3.5.1 | nerd-fonts |
 | `misterdownloadmanager` | 0.5.2 | anefzaoui/misterdownloadmanager *(自建)* |
 | `nodejs-lts` | 26.15.0 | main |
@@ -89,6 +90,7 @@ scoop install starwishes/<app>
 | ddys9621/WenlanAI | <https://github.com/ddys9621/WenlanAI> |
 | anefzaoui/misterdownloadmanager | <https://github.com/anefzaoui/misterdownloadmanager> |
 | Koimsurai/Arke | <https://github.com/Koimsurai/Arke> |
+| GuqierMcl/MailX | <https://github.com/GuqierMcl/MailX> |
 
 ## 相对上游做的改动
 
@@ -142,10 +144,12 @@ scoop install starwishes/<app>
   `Google\Chrome`、`Microsoft\Edge`、`Chromium`、`BraveSoftware\Brave-Browser`、`Vivaldi` 各自的 `NativeMessagingHosts` 键。
   实测用该 ID 作 argv[1] 调 `misterdownloadmanager-nmhost.exe` 时不再输出 `refusing caller ...: not the Mister Download Manager extension`，
   换任意假 ID 则被拒——说明 origin 校验按扩展 key 走，与商店版 ID 一致。
+- `mailx`（MailX，本地优先、AI 原生的邮件客户端，Rust + Tauri，Apache-2.0）取官方免安装便携 zip `MailX_<ver>_windows-x64-portable.zip` / `MailX_<ver>_windows-arm64-portable.zip` 直接解压使用（内含 `MailX.exe` 与 `mailx-mcp.exe`，无 `extract_dir`，不运行 NSIS 安装器）。该 zip 是 compile-time portable 构建：全部邮件数据、设置与 WebView2 缓存都固定在程序同级 `data` 目录，所以 `persist: "data"` 把它放到 `persist\mailx\data`，升级不丢；`bin: mailx-mcp.exe` 暴露 MCP sidecar。便携版不写开机自启/默认客户端等注册表项，也不在应用内自更新（`canInstall=false`，只提示并跳 release），统一用 `scoop update mailx`。官方 `SHA256SUMS.txt` 提供两种架构的哈希，`autoupdate` 用带文件名锚点的正则读取。
 - `arke`（Arke，Rust + GPUI 写的 Windows 文件管理器，单 exe 便携）取官方 release 的 `arke-<ver>.exe`（x64）与 `arke-<ver>-arm64.exe`（arm64），通过 `#/arke.exe` 下载成同名 exe，加入 PATH 并建快捷方式；LICENSE 为 AGPL-3.0-only。**不需要 `persist`**：设置存 `%APPDATA%\Arke`，索引/日志/下载的更新存 `%LOCALAPPDATA%\Arke`，由应用自身管理。它识别 Scoop 安装（按 exe 所在路径是否在 `Scoop\apps\` 或 `SCOOP`/`SCOOP_GLOBAL` 下）后，应用内更新改为提示 `scoop update arke`；`pre_uninstall` 在真正卸载时调用 `arke.exe --uninstall --quiet`，清掉可选的搜索服务/文件夹接管等系统改动，默认保留设置（`--purge` 时一并删）。
 这几条的 `autoupdate` 都不写 `hash`：`winshun` 从随附的 `SHA256SUMS.txt` 取；
 `closure` / `codeg` / `reviva` / `wandao` / `wenlanai` / `lindo` / `edgeever` / `misterdownloadmanager` 由 Scoop 自动读 GitHub release asset 的 `digest`；
 `arke` 用 release 随附的 `.sha256` 旁文件（与 manifest 里初始哈希同源）；
+`mailx` 从 release 的 `SHA256SUMS.txt` 按文件名取哈希；
 `bitcomet` 取不到哈希源时，Scoop 会直接下载该文件自行计算 SHA256。
 
 `scripts/` 下的 `.reg` 文件用于注册右键菜单与文件关联，保持与上游一致。

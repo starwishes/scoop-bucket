@@ -1,0 +1,53 @@
+{
+    "version": "0.9.14",
+    "description": "MailX — 本地优先、AI 原生的邮件客户端：轻量快速，统一管理多个邮箱（Rust + Tauri）。",
+    "homepage": "https://github.com/GuqierMcl/MailX",
+    "license": "Apache-2.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/GuqierMcl/MailX/releases/download/v0.9.14/MailX_0.9.14_windows-x64-portable.zip",
+            "hash": "2e91682b468f1dd76f252aba21a95da7366ba4d5fa603101da29966122ad0dd2"
+        },
+        "arm64": {
+            "url": "https://github.com/GuqierMcl/MailX/releases/download/v0.9.14/MailX_0.9.14_windows-arm64-portable.zip",
+            "hash": "8c9899ee927142760de19f03eedfec65a199181b55454c434961165fde5f536e"
+        }
+    },
+    "shortcuts": [
+        [
+            "MailX.exe",
+            "MailX"
+        ]
+    ],
+    "bin": [
+        "mailx-mcp.exe"
+    ],
+    "persist": "data",
+    "notes": [
+        "取官方免安装便携 zip（compile-time portable 构建），直接解压使用，不运行 NSIS 安装器。",
+        "便携版把全部邮件数据、设置与 WebView 缓存放在程序同级 data 目录，本 manifest 用 persist 持久化到 D:\\Programs\\Scoop\\persist\\mailx\\data，升级不会丢。",
+        "便携版不写开机自启/默认客户端等系统注册表项；应用内可检查更新（canInstall=false，只能提示并跳转 release），用 Scoop 管理时请走 `scoop update mailx`。",
+        "安装包未做 Windows 代码签名，首次运行可能遇到 SmartScreen 提示。"
+    ],
+    "checkver": {
+        "github": "https://github.com/GuqierMcl/MailX"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/GuqierMcl/MailX/releases/download/v$version/MailX_$version_windows-x64-portable.zip",
+                "hash": {
+                    "url": "https://github.com/GuqierMcl/MailX/releases/download/v$version/SHA256SUMS.txt",
+                    "regex": "(?m)^([a-fA-F0-9]{64})\\s+MailX_$version_windows-x64-portable\\.zip\\s*$"
+                }
+            },
+            "arm64": {
+                "url": "https://github.com/GuqierMcl/MailX/releases/download/v$version/MailX_$version_windows-arm64-portable.zip",
+                "hash": {
+                    "url": "https://github.com/GuqierMcl/MailX/releases/download/v$version/SHA256SUMS.txt",
+                    "regex": "(?m)^([a-fA-F0-9]{64})\\s+MailX_$version_windows-arm64-portable\\.zip\\s*$"
+                }
+            }
+        }
+    }
+}
