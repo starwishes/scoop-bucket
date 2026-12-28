@@ -22,6 +22,7 @@ scoop install starwishes/<app>
 | `7zip` | 26.06 | main |
 | `abdownloadmanager` | 1.11.4 | extras |
 | `adb` | 37.0.3 | main |
+| `arke` | 0.15.2 | Koimsurai/Arke *(自建)* |
 | `bitcomet` | 2.23 | BitComet 官网 *(自建)* |
 | `cineflow` | 4.0.3 | incldue/CineFlow *(自建)* |
 | `closure` | 0.5.1 | AoharuCat/Closure *(自建)* |
@@ -87,6 +88,7 @@ scoop install starwishes/<app>
 | lucaslus/LinDo | <https://github.com/lucaslus/LinDo> |
 | ddys9621/WenlanAI | <https://github.com/ddys9621/WenlanAI> |
 | anefzaoui/misterdownloadmanager | <https://github.com/anefzaoui/misterdownloadmanager> |
+| Koimsurai/Arke | <https://github.com/Koimsurai/Arke> |
 
 ## 相对上游做的改动
 
@@ -140,8 +142,10 @@ scoop install starwishes/<app>
   `Google\Chrome`、`Microsoft\Edge`、`Chromium`、`BraveSoftware\Brave-Browser`、`Vivaldi` 各自的 `NativeMessagingHosts` 键。
   实测用该 ID 作 argv[1] 调 `misterdownloadmanager-nmhost.exe` 时不再输出 `refusing caller ...: not the Mister Download Manager extension`，
   换任意假 ID 则被拒——说明 origin 校验按扩展 key 走，与商店版 ID 一致。
+- `arke`（Arke，Rust + GPUI 写的 Windows 文件管理器，单 exe 便携）取官方 release 的 `arke-<ver>.exe`（x64）与 `arke-<ver>-arm64.exe`（arm64），通过 `#/arke.exe` 下载成同名 exe，加入 PATH 并建快捷方式；LICENSE 为 AGPL-3.0-only。**不需要 `persist`**：设置存 `%APPDATA%\Arke`，索引/日志/下载的更新存 `%LOCALAPPDATA%\Arke`，由应用自身管理。它识别 Scoop 安装（按 exe 所在路径是否在 `Scoop\apps\` 或 `SCOOP`/`SCOOP_GLOBAL` 下）后，应用内更新改为提示 `scoop update arke`；`pre_uninstall` 在真正卸载时调用 `arke.exe --uninstall --quiet`，清掉可选的搜索服务/文件夹接管等系统改动，默认保留设置（`--purge` 时一并删）。
 这几条的 `autoupdate` 都不写 `hash`：`winshun` 从随附的 `SHA256SUMS.txt` 取；
 `closure` / `codeg` / `reviva` / `wandao` / `wenlanai` / `lindo` / `edgeever` / `misterdownloadmanager` 由 Scoop 自动读 GitHub release asset 的 `digest`；
+`arke` 用 release 随附的 `.sha256` 旁文件（与 manifest 里初始哈希同源）；
 `bitcomet` 取不到哈希源时，Scoop 会直接下载该文件自行计算 SHA256。
 
 `scripts/` 下的 `.reg` 文件用于注册右键菜单与文件关联，保持与上游一致。
