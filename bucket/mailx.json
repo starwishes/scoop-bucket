@@ -1,16 +1,16 @@
 {
-    "version": "0.9.14",
+    "version": "0.9.15",
     "description": "MailX — 本地优先、AI 原生的邮件客户端：轻量快速，统一管理多个邮箱（Rust + Tauri）。",
     "homepage": "https://github.com/GuqierMcl/MailX",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/GuqierMcl/MailX/releases/download/v0.9.14/MailX_0.9.14_windows-x64-portable.zip",
-            "hash": "2e91682b468f1dd76f252aba21a95da7366ba4d5fa603101da29966122ad0dd2"
+            "url": "https://github.com/GuqierMcl/MailX/releases/download/v0.9.15/MailX_0.9.15_windows-x64-portable.zip",
+            "hash": "edfda917aa818e5b30da6c008bedd1835586ee38ed8cfec4f0024fe7ce5640cb"
         },
         "arm64": {
-            "url": "https://github.com/GuqierMcl/MailX/releases/download/v0.9.14/MailX_0.9.14_windows-arm64-portable.zip",
-            "hash": "8c9899ee927142760de19f03eedfec65a199181b55454c434961165fde5f536e"
+            "url": "https://github.com/GuqierMcl/MailX/releases/download/v0.9.15/MailX_0.9.15_windows-arm64-portable.zip",
+            "hash": "493829f5fdc4080968a65c2bf195e8b705f7207465f0a7e5f61bae2de449ca81"
         }
     },
     "shortcuts": [
@@ -19,9 +19,7 @@
             "MailX"
         ]
     ],
-    "bin": [
-        "mailx-mcp.exe"
-    ],
+    "bin": "mailx-mcp.exe",
     "persist": "data",
     "notes": [
         "取官方免安装便携 zip（compile-time portable 构建），直接解压使用，不运行 NSIS 安装器。",
