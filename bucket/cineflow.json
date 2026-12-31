@@ -1,5 +1,5 @@
 {
-    "version": "4.0.3",
+    "version": "4.0.4",
     "description": "CineFlow（影视流）—— 桌面端影视应用：自然语言搜索、灵动岛模式、4K 高画质与多片源管理。",
     "homepage": "https://github.com/incldue/CineFlow",
     "license": "MIT",
@@ -10,8 +10,8 @@
     ],
     "architecture": {
         "64bit": {
-            "url": "https://github.com/incldue/CineFlow/releases/download/V4.0.3/CineFlow-4.0.3-win.zip",
-            "hash": "c6283491a43fe13c1bff401cd21a57f59b8fafd93210390f2c21c910fcb7ef5e"
+            "url": "https://github.com/incldue/CineFlow/releases/download/V4.0.4/CineFlow-4.0.4-win.zip",
+            "hash": "9cd284b32507bde0e8b3802201241b8438bb6982e6a178d98628f4b0f217de8e"
         }
     },
     "shortcuts": [
