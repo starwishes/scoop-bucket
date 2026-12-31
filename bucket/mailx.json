@@ -1,16 +1,16 @@
 {
-    "version": "0.9.15",
+    "version": "0.10.0",
     "description": "MailX — 本地优先、AI 原生的邮件客户端：轻量快速，统一管理多个邮箱（Rust + Tauri）。",
     "homepage": "https://github.com/GuqierMcl/MailX",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/GuqierMcl/MailX/releases/download/v0.9.15/MailX_0.9.15_windows-x64-portable.zip",
-            "hash": "edfda917aa818e5b30da6c008bedd1835586ee38ed8cfec4f0024fe7ce5640cb"
+            "url": "https://github.com/GuqierMcl/MailX/releases/download/v0.10.0/MailX_0.10.0_windows-x64-portable.zip",
+            "hash": "dfb184e4cece665aa5670ce6dc62efcecce171e15929fb8c122e386f33983c98"
         },
         "arm64": {
-            "url": "https://github.com/GuqierMcl/MailX/releases/download/v0.9.15/MailX_0.9.15_windows-arm64-portable.zip",
-            "hash": "493829f5fdc4080968a65c2bf195e8b705f7207465f0a7e5f61bae2de449ca81"
+            "url": "https://github.com/GuqierMcl/MailX/releases/download/v0.10.0/MailX_0.10.0_windows-arm64-portable.zip",
+            "hash": "3815fd0ff3c5db32855c53a7a0d33727d2afe6dc6db7987e5bbbd3c7760eba2d"
         }
     },
     "shortcuts": [
