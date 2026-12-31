@@ -1,12 +1,12 @@
 {
-    "version": "1.6.3",
+    "version": "1.6.4",
     "description": "Local-first AI learning workspace. Wiki knowledge base, agents, skills and creation tools built around your own materials. A private NotebookLM alternative. 本地优先的 AI 学习工作台。",
     "homepage": "https://github.com/mingchen666/Reviva",
     "license": "Freeware",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/mingchen666/Reviva/releases/download/v1.6.3/Reviva-Windows-1.6.3-x64-Setup.exe#/dl.7z",
-            "hash": "9cf34f12dd38d854a2c5480da7e6cc5064a784e22bf77a5eb02e6768dabcefda"
+            "url": "https://github.com/mingchen666/Reviva/releases/download/v1.6.4/Reviva-Windows-1.6.4-x64-Setup.exe#/dl.7z",
+            "hash": "69dc49ce71d4bfb4683b11d660434cd323c478d71011c457636960e8e47774d0"
         }
     },
     "pre_install": [
