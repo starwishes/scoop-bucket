@@ -1,12 +1,12 @@
 {
-    "version": "0.62.0",
+    "version": "0.62.1",
     "description": "Collaborative multi-agent AI coding workspace: aggregate sessions from Claude Code, Codex, OpenCode, Pi, Grok Build, etc. Desktop app, self-hosted server, or Docker.",
     "homepage": "https://github.com/spacering-net/codeg",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/spacering-net/codeg/releases/download/v0.62.0/codeg_0.62.0_x64-setup.exe#/dl.7z",
-            "hash": "2177181fe5a2646a83fad2fcec2be8621019e67d7719a054c36b0ce8e1f383e8"
+            "url": "https://github.com/spacering-net/codeg/releases/download/v0.62.1/codeg_0.62.1_x64-setup.exe#/dl.7z",
+            "hash": "4587da1907067aadb3874b6e4e50aba6e8b91f85609871f356279e8edcdbaf42"
         }
     },
     "pre_install": "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\uninstall.exe\" -Recurse -Force -ErrorAction SilentlyContinue",
